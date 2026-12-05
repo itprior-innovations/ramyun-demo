@@ -73,3 +73,6 @@ footer details{margin-top:12px}footer summary{cursor:pointer}#cr{margin-top:8px;
 .card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:transform .8s cubic-bezier(.16,1,.3,1),border-color .4s}
 .card:hover{transform:translateY(-6px);border-color:rgba(232,162,31,.5)}
 .chips button{transition:all .5s cubic-bezier(.16,1,.3,1)}
+.layers video{object-fit:cover}
+.st{transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1);transform:translateY(24px)}
+.st.on{opacity:1;transform:none}

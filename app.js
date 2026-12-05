@@ -16,26 +16,30 @@ const d=$('#bd');const t=new Date();t.setDate(t.getDate()+1);d.min=new Date().to
 $('#bf').addEventListener('submit',()=>{if(!$('#bn').value||!d.value)return;
  const m=`Hi Ramyun, table request: ${$('#bn').value}, ${$('#bg').value} guests, ${d.value} at ${$('#bt').value}.`;
  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`,'_blank')});
-fetch('meta.json').then(r=>r.json()).then(m=>{const used=['p00','p01','p02','p03','p04','p05','p07','p08','p09','p10','p11','p13','p14'];
+fetch('meta.json').then(r=>r.json()).then(m=>{const used=['p00','p01','p02','p03','p04','p05','p07','p08','p09','p10','p11','p13','p14','hero'];
  $('#cr').innerHTML=m.filter(x=>used.some(u=>x.f.includes(u))).map(x=>`<a href="${x.page}" target="_blank" rel="noopener">${x.title.replace(/\.jpg$/i,'')}</a> · ${x.artist.slice(0,40)} · ${x.lic}`).join('<br>')}).catch(()=>{});
 // scroll motion
 if(window.gsap&&window.ScrollTrigger){
  gsap.registerPlugin(ScrollTrigger);
- const L=$$('.layers .L'),S=$$('.st'),n=L.length;
- gsap.set(L[0],{scale:1.25});
- const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom bottom',scrub:.6,onUpdate:s=>{$('.bar u').style.width=s.progress*100+'%'}}});
+ const S=$$('.st'),n=S.length,vid=$('#hv');
+ let target=0,cur=0,dur=0;
+ vid.addEventListener('loadedmetadata',()=>{dur=vid.duration});
+ const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom bottom',scrub:.6,onUpdate:s=>{
+  const p=s.progress;
+  $('.bar u').style.width=p*100+'%';
+  if(dur)target=p*(dur-.05);
+  const seg=Math.min(n-1,Math.max(0,Math.floor((p-.3)/.18)));
+  S.forEach((el,i)=>el.classList.toggle('on',p>=.3&&i===seg));
+ }}});
  tl.from('.h1 span',{yPercent:110,duration:.5,stagger:.15,ease:'power3.out'},0);
  tl.from('.jp',{opacity:0,x:40,duration:.5},0.1);
  tl.to('.hint',{opacity:0,duration:.3},.3);
- tl.to(L[0],{scale:1,duration:1},0);
- for(let i=0;i<n;i++){const at=1+i*1.4;
-  if(i>0){tl.fromTo(L[i],{opacity:0,scale:1.2,clipPath:'inset(0 0 100% 0)'},{opacity:1,scale:1,clipPath:'inset(0 0 0% 0)',duration:.8,ease:'power2.inOut'},at-.4)}
-  tl.fromTo(S[i],{opacity:0,y:30},{opacity:1,y:0,duration:.4},at);
-  if(i<n-1)tl.to(S[i],{opacity:0,y:-20,duration:.3},at+.9)}
- tl.to('.h1',{opacity:.0,yPercent:-30,duration:.6},1.1);
+ tl.to('.h1',{opacity:0,yPercent:-30,duration:.6},.55);
+ tl.to('.jp',{opacity:0,duration:.4},.7);
  tl.to({},{duration:.6});
+ (function loop(){cur+=(target-cur)*.16;if(dur&&Math.abs(vid.currentTime-cur)>.02)vid.currentTime=Math.min(cur,dur);requestAnimationFrame(loop)})();
  gsap.utils.toArray('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.9,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
  gsap.to('.sx img',{scale:1,ease:'none',scrollTrigger:{trigger:'.sx',start:'top bottom',end:'bottom top',scrub:true}});
  ScrollTrigger.matchMedia({'(min-width:821px)':()=>{
   const tr=$('.ctrack');gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth+innerWidth*.05),ease:'none',scrollTrigger:{trigger:'#craft',start:'top top',end:()=>'+='+(tr.scrollWidth),pin:true,scrub:.6,invalidateOnRefresh:true}})}});
-}else{$$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});$('.layers .L').style.transform='none'}
+}else{$$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});$$('.st').forEach(e=>e.classList.add('on'));const v=$('#hv');if(v){v.autoplay=true;v.loop=true;v.play().catch(()=>{})}}
