@@ -5,7 +5,7 @@
 <meta name="description" content="Ramyun ramen bar. Slow broth, hand-pulled noodles, a table waiting. Demo site by ITPrior.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0706">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="preload" as="image" href="img/p01.jpg">
 </head><body>
 <header class="nav"><a class="logo" href="#top"><b>RAMYUN</b><span>拉麺</span></a>
@@ -60,6 +60,7 @@
         <button data-v="Nori" data-p="20">Nori +₹20</button><button data-v="Corn" data-p="20">Corn +₹20</button><button data-v="Chilli oil" data-p="15">Chilli oil +₹15</button></div>
       <div class="tot"><span>Your bowl</span><b id="tot">₹329</b></div>
       <a id="bsend" class="btn" href="#">Send this bowl on WhatsApp →</a>
+      <p class="demo-note">Demo button: shows a confirmation on this page. The restaurant's real WhatsApp number goes live here once the client confirms it.</p><p id="bok2" class="bok" role="status"></p>
     </div>
   </div>
 </section>
@@ -85,6 +86,7 @@
     <label>Date<input id="bd" type="date" required></label>
     <label>Time<select id="bt"><option>12:30</option><option>13:30</option><option>19:00</option><option selected>20:00</option><option>21:00</option></select></label>
     <button class="btn" id="bb" type="submit">Request this table →</button>
+    <p class="demo-note">Demo form: nothing is sent yet. The restaurant's real WhatsApp number goes live here once the client confirms it.</p><p id="bok" class="bok" role="status"></p>
   </form>
 </section>
 </main>
@@ -92,5 +94,5 @@
 <details><summary>Photo credits</summary><div id="cr"></div></details></footer>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body></html>

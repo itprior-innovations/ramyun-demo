@@ -1,11 +1,12 @@
-const WA='918341736740';
 document.documentElement.classList.add('js');
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 // configurator + booking work without GSAP
 const st={broth:'Tonkotsu',base:329,noodle:'Thin',top:[]};
 function calc(){const t=st.top.reduce((a,b)=>a+b.p,0);$('#tot').textContent='₹'+(st.base+t);
- const msg=`Hi Ramyun, I want: ${st.broth} ramen, ${st.noodle} noodle${st.top.length?', '+st.top.map(x=>x.v).join(', '):''}. Total ₹${st.base+t}.`;
- $('#bsend').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;$('#bsend').target='_blank'}
+ }
+$('#bsend').addEventListener('click',e=>{e.preventDefault();
+ const t=st.top.reduce((a,b)=>a+b.p,0);
+ $('#bok2').textContent=`Demo only: your ${st.broth} bowl with ${st.noodle} noodle (₹${st.base+t}) would be sent to the restaurant on WhatsApp from this button. Nothing was sent.`});
 $$('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.k;
  if(k==='top'){b.classList.toggle('on');st.top=$$('button.on',g).map(x=>({v:x.dataset.v,p:+x.dataset.p}))}
  else{$$('button',g).forEach(x=>x.classList.remove('on'));b.classList.add('on');
@@ -14,8 +15,7 @@ $$('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest(
  calc()}));calc();
 const d=$('#bd');const t=new Date();t.setDate(t.getDate()+1);d.min=new Date().toISOString().slice(0,10);d.value=t.toISOString().slice(0,10);
 $('#bf').addEventListener('submit',()=>{if(!$('#bn').value||!d.value)return;
- const m=`Hi Ramyun, table request: ${$('#bn').value}, ${$('#bg').value} guests, ${d.value} at ${$('#bt').value}.`;
- window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`,'_blank')});
+ $('#bok').textContent=`Demo booking received: ${$('#bn').value}, ${$('#bg').value} guests, ${d.value} at ${$('#bt').value}. Nothing was sent.`});
 fetch('meta.json').then(r=>r.json()).then(m=>{const used=['p00','p01','p02','p03','p04','p05','p07','p08','p09','p10','p11','p13','p14','hero'];
  $('#cr').innerHTML=m.filter(x=>used.some(u=>x.f.includes(u))).map(x=>`<a href="${x.page}" target="_blank" rel="noopener">${x.title.replace(/\.jpg$/i,'')}</a> · ${x.artist.slice(0,40)} · ${x.lic}`).join('<br>')}).catch(()=>{});
 // scroll motion
