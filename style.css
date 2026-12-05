@@ -80,3 +80,7 @@ footer details{margin-top:12px}footer summary{cursor:pointer}#cr{margin-top:8px;
 .bok{font-size:14px;color:#8fd48a;margin-top:8px;min-height:1em}
 #asm{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage{background:radial-gradient(ellipse at 56% 50%,#2a1710 0%,#0b0706 70%)}
+/* v6: frame-sequence hero */
+.stage{background:#0b0706}
+.pre{position:fixed;inset:0;z-index:99;background:#0b0706;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f3e9de;letter-spacing:.3em;transition:opacity .6s}
+.pre span{font-size:12px;opacity:.6}.pre.gone{opacity:0;pointer-events:none}
