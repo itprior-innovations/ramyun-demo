@@ -27,7 +27,7 @@ if(window.gsap&&window.ScrollTrigger){
  const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom bottom',scrub:.6,onUpdate:s=>{
   const p=s.progress;
   $('.bar u').style.width=p*100+'%';
-  if(dur)target=p*(dur-.05);
+  if(dur){target=p*(dur-.05);cur+=(target-cur)*.5;if(Math.abs(vid.currentTime-cur)>.02)vid.currentTime=Math.min(cur,dur)}
   const seg=Math.min(n-1,Math.max(0,Math.floor((p-.3)/.18)));
   S.forEach((el,i)=>el.classList.toggle('on',p>=.3&&i===seg));
  }}});
