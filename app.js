@@ -34,7 +34,7 @@ if(window.gsap&&window.ScrollTrigger){
   if(i<n-1)tl.to(S[i],{opacity:0,y:-20,duration:.3},at+.9)}
  tl.to('.h1',{opacity:.0,yPercent:-30,duration:.6},1.1);
  tl.to({},{duration:.6});
- gsap.utils.toArray('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+ gsap.utils.toArray('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.9,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
  gsap.to('.sx img',{scale:1,ease:'none',scrollTrigger:{trigger:'.sx',start:'top bottom',end:'bottom top',scrub:true}});
  ScrollTrigger.matchMedia({'(min-width:821px)':()=>{
   const tr=$('.ctrack');gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth+innerWidth*.05),ease:'none',scrollTrigger:{trigger:'#craft',start:'top top',end:()=>'+='+(tr.scrollWidth),pin:true,scrub:.6,invalidateOnRefresh:true}})}});
