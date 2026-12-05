@@ -1,3 +1,4 @@
+window.__appv=3;
 document.documentElement.classList.add('js');
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 // configurator + booking work without GSAP
