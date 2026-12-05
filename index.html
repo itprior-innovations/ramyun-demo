@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAMYUN · One bowl. Whole heart.</title>
+<meta name="description" content="Ramyun ramen bar. Slow broth, hand-pulled noodles, a table waiting. Demo site by ITPrior.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0706">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/p01.jpg">
+</head><body>
+<header class="nav"><a class="logo" href="#top"><b>RAMYUN</b><span>拉麺</span></a>
+<nav><a href="#menu">Menu</a><a href="#build">Build</a><a href="#craft">Craft</a><a href="#book" class="cta">Book a table</a></nav></header>
+
+<main id="top">
+<section class="hero" id="hero"><div class="stage">
+  <div class="layers">
+    <img class="L" src="img/p01.jpg" alt="Tonkotsu ramen in a patterned bowl" style="opacity:1">
+    <img class="L" src="img/p07.jpg" alt="Miso ramen with chashu and corn">
+    <img class="L" src="img/p02.jpg" alt="Creamy tonkotsu with nori and scallion">
+    <img class="L" src="img/p14.jpg" alt="Soy ramen with egg and nori">
+  </div>
+  <div class="shade"></div>
+  <h1 class="h1"><span>One bowl.</span><span>Whole heart.</span></h1>
+  <div class="jp">旨味<br>拉麺</div>
+  <div class="steps">
+    <div class="st" data-i="0"><i>01</i><b>The broth</b><p>Pork bones, kombu, 18 hours on a low flame.</p></div>
+    <div class="st" data-i="1"><i>02</i><b>The tare</b><p>Soy, mirin and a little smoke, aged in the pot.</p></div>
+    <div class="st" data-i="2"><i>03</i><b>The noodle</b><p>Pulled fresh each morning, boiled for 45 seconds.</p></div>
+    <div class="st" data-i="3"><i>04</i><b>The finish</b><p>Egg, chashu, nori, scallion. Then it is yours.</p></div>
+  </div>
+  <div class="hint">SCROLL TO BUILD THE BOWL</div>
+  <div class="bar"><u></u></div>
+</div></section>
+
+<div class="marq"><div><span>旨味 UMAMI</span><span>拉麺 RAMEN</span><span>一杯入魂 ONE BOWL, WHOLE HEART</span><span>旨味 UMAMI</span><span>拉麺 RAMEN</span><span>一杯入魂 ONE BOWL, WHOLE HEART</span></div></div>
+
+<section class="menu" id="menu">
+  <div class="sec-h"><em>// 01</em><h2>The line-up</h2><p>Four bowls. Nothing else on the menu that matters.</p></div>
+  <div class="cards">
+    <article class="card rv"><div class="ph"><img loading="lazy" src="img/p00.jpg" alt="Shio ramen"></div><div class="cb"><small>塩 SHIO</small><h3>Clear Shio</h3><p>Light, clear chicken broth, thin noodle, chashu.</p><b>₹299</b></div></article>
+    <article class="card rv"><div class="ph"><img loading="lazy" src="img/p05.jpg" alt="Tonkotsu ramen"></div><div class="cb"><small>豚骨 TONKOTSU</small><h3>Tonkotsu Black</h3><p>18-hour pork broth, black garlic oil, soft egg.</p><b>₹349</b></div></article>
+    <article class="card rv"><div class="ph"><img loading="lazy" src="img/p03.jpg" alt="Spicy ramen"></div><div class="cb"><small>辛 SPICY</small><h3>Fire Jump</h3><p>Chilli tare, minced pork, a raw yolk to stir in.</p><b>₹379</b></div></article>
+    <article class="card rv"><div class="ph"><img loading="lazy" src="img/p04.jpg" alt="Miso ramen"></div><div class="cb"><small>味噌 MISO</small><h3>Miso Char Siu</h3><p>Roasted miso, sweet corn, charred chashu.</p><b>₹359</b></div></article>
+  </div>
+  <p class="note">Sample menu and prices for the demo. Replace with the real menu.</p>
+</section>
+
+<section class="build" id="build">
+  <div class="sec-h"><em>// 02</em><h2>Build your ramen</h2><p>Pick a broth, a noodle, toppings. See the price change.</p></div>
+  <div class="bw">
+    <div class="bimg"><img id="bimg" src="img/p05.jpg" alt="Your bowl"><div class="tag" id="btag">Tonkotsu</div></div>
+    <div class="bctl">
+      <h4>Broth</h4><div class="chips" data-k="broth">
+        <button class="on" data-v="Tonkotsu" data-p="329" data-img="img/p05.jpg">Tonkotsu</button>
+        <button data-v="Shio" data-p="299" data-img="img/p00.jpg">Shio</button>
+        <button data-v="Miso" data-p="319" data-img="img/p07.jpg">Miso</button>
+        <button data-v="Spicy" data-p="339" data-img="img/p03.jpg">Spicy</button></div>
+      <h4>Noodle</h4><div class="chips" data-k="noodle">
+        <button class="on" data-v="Thin" data-p="0">Thin, firm</button><button data-v="Thick" data-p="0">Thick, curly</button></div>
+      <h4>Toppings</h4><div class="chips multi" data-k="top">
+        <button data-v="Soft egg" data-p="40">Soft egg +₹40</button><button data-v="Extra chashu" data-p="90">Extra chashu +₹90</button>
+        <button data-v="Nori" data-p="20">Nori +₹20</button><button data-v="Corn" data-p="20">Corn +₹20</button><button data-v="Chilli oil" data-p="15">Chilli oil +₹15</button></div>
+      <div class="tot"><span>Your bowl</span><b id="tot">₹329</b></div>
+      <a id="bsend" class="btn" href="#">Send this bowl on WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<section class="craft" id="craft"><div class="ctrack">
+  <div class="cintro"><div class="sec-h"><em>// 03</em><h2>The craft</h2><p>Scroll sideways. Four things we never rush.</p></div></div>
+  <div class="cp"><img loading="lazy" src="img/p09.jpg" alt="Steam rising from a ramen pot"><div><i>01</i><h3>煮込み<br>Simmer</h3><p>The pot never goes off. Bones go in at dawn, broth is ready by night.</p></div></div>
+  <div class="cp"><img loading="lazy" src="img/p08.jpg" alt="Chef draining noodles"><div><i>02</i><h3>湯切り<br>Yugiri</h3><p>One sharp shake to drain every drop. The noodle stays springy.</p></div></div>
+  <div class="cp"><img loading="lazy" src="img/p11.jpg" alt="Open kitchen at the counter"><div><i>03</i><h3>カウンター<br>The counter</h3><p>Open kitchen, twelve seats. You watch your bowl being made.</p></div></div>
+  <div class="cp"><img loading="lazy" src="img/p13.jpg" alt="Chef plating toppings"><div><i>04</i><h3>盛り付け<br>Plating</h3><p>Chashu sliced to order. Egg halved last. Served within a minute.</p></div></div>
+</div></section>
+
+<section class="story">
+  <div class="sx"><img loading="lazy" src="img/p10.jpg" alt="A midnight noodle shop"></div>
+  <div class="st2"><em>// 04</em><h2>Born from two worlds</h2><p class="rv">Ramen came from China and became Japanese. We cook it in Vizag, with the same patience. Slow broth, salt, fire and time. No shortcuts, no powders.</p><p class="rv">Twelve seats at the counter, a few tables behind. Come hungry, leave warm.</p></div>
+</section>
+
+<section class="book" id="book">
+  <div class="sec-h"><em>// 05</em><h2>ご予約 Book a table</h2><p>We will confirm on WhatsApp.</p></div>
+  <form id="bf" class="bf" onsubmit="return false">
+    <label>Name<input id="bn" required placeholder="Your name"></label>
+    <label>Guests<select id="bg"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <label>Date<input id="bd" type="date" required></label>
+    <label>Time<select id="bt"><option>12:30</option><option>13:30</option><option>19:00</option><option selected>20:00</option><option>21:00</option></select></label>
+    <button class="btn" id="bb" type="submit">Request this table →</button>
+  </form>
+</section>
+</main>
+<footer><div><b>RAMYUN</b> 拉麺 · Demo site by <a href="https://itprior.com">ITPrior</a> · Brand, menu and prices are placeholders.</div>
+<details><summary>Photo credits</summary><div id="cr"></div></details></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="app.js"></script>
+</body></html>
